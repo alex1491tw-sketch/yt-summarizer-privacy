@@ -36,7 +36,7 @@
 <body>
 
   <h1>🔐 隱私權政策</h1>
-  <p class="subtitle">YT萃取器 Chrome 擴充功能 &nbsp;·&nbsp; 最後更新：2026-12-07</p>
+  <p class="subtitle">YT萃取器 Chrome 擴充功能 &nbsp;·&nbsp; 最後更新：2026-12-08</p>
 
   <div class="highlight">
     <strong>一句話摘要：</strong>本擴充功能將 YouTube 影片內容（URL、字幕、音訊）、Podcast 音檔、或你選取的文字，傳送至 Google Gemini API 進行 AI 分析，分析結果與設定資料儲存在你的裝置本機。我們沒有自己的後端伺服器，不收集任何資料。
@@ -46,8 +46,12 @@
   <p>當你點擊「分析」時，本擴充功能會依下列分析模式擇一將資料傳送至 <strong>Google Gemini API</strong>（由你提供的 API 金鑰驗證）：</p>
   <ul>
     <li>
-      <strong>🔓 yt-dlp 字幕橋接</strong>（每次分析都會嘗試，需電腦上先跑過一次 <code>setup_caption_bridge_helper.py</code> 設定精靈才會真正生效）<br>
+      <strong>🔓 yt-dlp 字幕橋接</strong>（每次分析都會嘗試，下一項的「重抓逐字稿」也會嘗試；需電腦上先跑過一次 <code>setup_caption_bridge_helper.py</code> 設定精靈才會真正生效）<br>
       擴充功能會跟 YouTube 官方字幕擷取「平行賽跑」，同時透過 Chrome Native Messaging（<code>nativeMessaging</code> 權限，安裝擴充功能時即授權，不需另外操作）呼叫本機安裝的 yt-dlp 抓取字幕，兩邊誰先成功就用誰，藉此繞過 YouTube 官方字幕 API 偶發的反爬蟲封鎖。<strong>此流程僅在你自己的電腦本機執行，只有影片 ID 會傳給本機的 yt-dlp 程式，不涉及任何第三方伺服器或資料上傳</strong>；抓到的字幕文字接著才會依下方一般流程傳送至 Gemini API 分析。未跑過設定精靈的使用者，這個步驟會自動快速失敗、無痛退回原本的字幕擷取方式，不影響其他任何功能。
+    </li>
+    <li>
+      <strong>📄 重抓逐字稿</strong>（只在畫面上顯示的是先前存下的解析結果時）<br>
+      逐字稿沒有存檔，所以你打開逐字稿（含搜尋），或上次離開時逐字稿是開著的、重新打開那支影片時，擴充功能會用同樣的方式向 YouTube 與本機橋接重抓一次字幕。重抓的字幕只在面板上顯示，供你搜尋、複製或下載；<strong>不傳送至 Gemini API、不寫入任何儲存</strong>，也不計使用次數。
     </li>
     <li>
       <strong>⚡ URL 直傳模式</strong>（預設，適用已建索引的 YouTube 影片）<br>
